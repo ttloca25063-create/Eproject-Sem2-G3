@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.ExamRegistrationUIController"
+      spacing="10" alignment="TOP_CENTER">
+    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+
+    <Label text="EXAM REGISTRATION" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="120"/>
+            <ColumnConstraints minWidth="280"/>
+        </columnConstraints>
+
+        <Label text="Exam:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <VBox spacing="3" GridPane.rowIndex="0" GridPane.columnIndex="1" maxWidth="Infinity">
+            <TextField fx:id="txtExamSearch" promptText="Search exam by code, name or status..."/>
+            <ComboBox fx:id="cbExam" promptText="Select Exam" maxWidth="Infinity"/>
+            <Label fx:id="lblExamSearchResult" wrapText="true"/>
+        </VBox>
+
+        <Label text="Candidate Type:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <HBox spacing="15" GridPane.rowIndex="1" GridPane.columnIndex="1">
+            <RadioButton fx:id="rbInternal" text="Student (Free)" selected="true" toggleGroup="$tg"/>
+            <RadioButton fx:id="rbExternal" text="External (Paid)" toggleGroup="$tg"/>
+        </HBox>
+        <fx:define><ToggleGroup fx:id="tg"/></fx:define>
+
+        <Label fx:id="lblStudentCode" text="Student ID:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtStudentCode" promptText="e.g. SV001" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label fx:id="lblFullName" text="Full Name:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtFullName" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label fx:id="lblIdNumber" text="CCCD:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtIdNumber" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label fx:id="lblDob" text="Date of Birth:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="dpDob" GridPane.rowIndex="5" GridPane.columnIndex="1" maxWidth="Infinity"/>
+
+        <Label fx:id="lblPhone" text="Phone:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtPhone" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+        <Label fx:id="lblEmail" text="Email:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtEmail" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+        <Label text="Fee:" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+        <Label fx:id="lblFee" text="0 VND" style="-fx-font-weight: bold; -fx-text-fill: #c0392b;" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="Register" onAction="#handleRegister" prefWidth="110" style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+        <Button text="Edit Selected" onAction="#handleEditRegistration" prefWidth="130" style="-fx-background-color: #8e44ad; -fx-text-fill: white;"/>
+        <Button text="Confirm Payment" onAction="#handleConfirmPayment" prefWidth="170" style="-fx-background-color: #f39c12; -fx-text-fill: white;"/>
+        <Button text="Refresh" onAction="#handleClear" prefWidth="90"/>
+    </HBox>
+
+    <Label fx:id="lblMessage" wrapText="true" maxWidth="450" style="-fx-font-style: italic;"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT" prefWidth="750">
+        <Label text="Search:" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="txtSearch" promptText="Search by name, CCCD..." prefWidth="280"
+                   onKeyReleased="#handleSearchKeyReleased"/>
+        <Label text="Payment:" style="-fx-font-weight: bold;"/>
+        <ComboBox fx:id="cbSearchPaid" prefWidth="130" onAction="#handleSearchKeyReleased"/>
+        <Button text="Clear" onAction="#handleClearSearch" prefWidth="80"/>
+    </HBox>
+
+    <Label text="Exam Registration List:" style="-fx-font-weight: bold;"/>
+    <TableView fx:id="tblRegistrations" prefHeight="220" prefWidth="750">
+        <columns>
+            <TableColumn fx:id="colRegID" text="Reg ID" prefWidth="70"/>
+            <TableColumn fx:id="colName" text="Full Name" prefWidth="160"/>
+            <TableColumn fx:id="colType" text="Type" prefWidth="90"/>
+            <TableColumn fx:id="colFee" text="Fee" prefWidth="100"/>
+            <TableColumn fx:id="colPaid" text="Payment" prefWidth="110"/>
+        </columns>
+    </TableView>
+</VBox>

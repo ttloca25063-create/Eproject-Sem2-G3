@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.StudentExamRegistrationUIController"
+      spacing="10" alignment="TOP_CENTER">
+    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+
+    <Label text="REGISTER FOR EXAM (STUDENT)" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <Label fx:id="lblStudentInfo" text="Student: ..." style="-fx-text-fill: #2980b9; -fx-font-weight: bold;"/>
+
+    <!-- Section 1: Register for a new exam -->
+    <VBox spacing="8" maxWidth="600" style="-fx-border-color: #bdc3c7; -fx-border-radius: 5; -fx-padding: 12;">
+        <Label text="1. Register for a new exam" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Exam:" style="-fx-font-weight: bold;"/>
+            <ComboBox fx:id="cbExam" promptText="Select an open exam" prefWidth="380"/>
+        </HBox>
+        <Label fx:id="lblFee" text="Fee: $0 (Fee Exempt for internal students)" style="-fx-font-weight: bold; -fx-text-fill: #c0392b;"/>
+        <HBox spacing="10" alignment="CENTER">
+            <Button text="Register" onAction="#handleRegister" prefWidth="120"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Button text="Refresh Exams" onAction="#handleRefresh" prefWidth="130"/>
+        </HBox>
+    </VBox>
+
+    <Label fx:id="lblMessage" wrapText="true" maxWidth="600" style="-fx-font-style: italic;"/>
+
+    <!-- Section 2: My registrations -->
+    <Label text="2. My Exam Registrations" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+    <TableView fx:id="tblMyRegs" prefHeight="260" prefWidth="760">
+        <columns>
+            <TableColumn fx:id="colExam" text="Exam" prefWidth="180"/>
+            <TableColumn fx:id="colExamDate" text="Exam Date" prefWidth="110"/>
+            <TableColumn fx:id="colType" text="Type" prefWidth="90"/>
+            <TableColumn fx:id="colFee" text="Fee" prefWidth="100"/>
+            <TableColumn fx:id="colPaid" text="Payment" prefWidth="110"/>
+            <TableColumn fx:id="colRegDate" text="Registered On" prefWidth="110"/>
+            <TableColumn fx:id="colStatus" text="Status" prefWidth="90"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="Cancel Selected Registration" onAction="#handleCancel" prefWidth="220"
+                style="-fx-background-color: #c0392b; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Refresh List" onAction="#handleRefreshList" prefWidth="120"/>
+    </HBox>
+</VBox>

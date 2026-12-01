@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.StudentExamResultUIController"
+      spacing="10" alignment="TOP_CENTER">
+    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+
+    <Label text="MY EXAM MARKS (STUDENT)" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <Label fx:id="lblStudentInfo" text="Student: ..." style="-fx-text-fill: #2980b9; -fx-font-weight: bold;"/>
+    <Label text="Your exam results are read-only. Only Staff/Admin can enter or modify scores."
+           style="-fx-text-fill: #718096; -fx-font-size: 12px;"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT" maxWidth="760">
+        <Label text="Search:" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="txtSearch" promptText="Search by exam name or code..." prefWidth="300"
+                   onKeyReleased="#handleSearchKeyReleased"/>
+        <Button text="Clear" onAction="#handleClearSearch" prefWidth="80"/>
+    </HBox>
+
+    <Label text="My Results:" style="-fx-font-weight: bold;"/>
+    <TableView fx:id="tblMyResults" prefHeight="300" prefWidth="760">
+        <columns>
+            <TableColumn fx:id="colExam" text="Exam" prefWidth="220"/>
+            <TableColumn fx:id="colExamDate" text="Exam Date" prefWidth="110"/>
+            <TableColumn fx:id="colTotal" text="Average Score" prefWidth="120"/>
+            <TableColumn fx:id="colStatus" text="Result" prefWidth="90"/>
+            <TableColumn fx:id="colGraded" text="Graded On" prefWidth="110"/>
+        </columns>
+    </TableView>
+
+    <Label fx:id="lblMessage" style="-fx-font-weight: bold;"/>
+</VBox>

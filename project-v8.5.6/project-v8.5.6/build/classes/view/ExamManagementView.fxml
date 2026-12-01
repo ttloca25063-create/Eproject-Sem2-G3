@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.ExamManagementUIController"
+      spacing="10" alignment="TOP_CENTER">
+    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+
+    <Label text="EXAM MANAGEMENT" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT" prefWidth="850">
+        <Label text="Search:" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="txtSearch" promptText="Search by code, name or location..." prefWidth="320"
+                   onAction="#handleSearch" onKeyReleased="#handleSearchKeyReleased"/>
+        <Label text="Status:" style="-fx-font-weight: bold;"/>
+        <ComboBox fx:id="cbSearchStatus" prefWidth="130" onAction="#handleSearch"/>
+        <Button text="Search" onAction="#handleSearch" prefWidth="80" style="-fx-background-color: #8e44ad; -fx-text-fill: white;"/>
+        <Button text="Clear" onAction="#handleClearSearch" prefWidth="80"/>
+    </HBox>
+
+    <TableView fx:id="tblExams" prefHeight="240" prefWidth="850">
+        <columns>
+            <TableColumn fx:id="colID" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colCode" text="Code" prefWidth="90"/>
+            <TableColumn fx:id="colName" text="Exam Name" prefWidth="200"/>
+            <TableColumn fx:id="colCertType" text="Certificate Type" prefWidth="130"/>
+            <TableColumn fx:id="colExamDate" text="Exam Date" prefWidth="100"/>
+            <TableColumn fx:id="colDeadline" text="Reg. Deadline" prefWidth="100"/>
+            <TableColumn fx:id="colFee" text="Fee" prefWidth="100"/>
+            <TableColumn fx:id="colStatus" text="Status" prefWidth="90"/>
+        </columns>
+    </TableView>
+
+    <TitledPane text="Exam Information" expanded="true" prefWidth="850">
+        <GridPane hgap="10" vgap="8">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <columnConstraints>
+                <ColumnConstraints minWidth="110"/><ColumnConstraints minWidth="200"/>
+                <ColumnConstraints minWidth="110"/><ColumnConstraints minWidth="200"/>
+            </columnConstraints>
+
+            <Label text="Exam Code:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtCode" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="Exam Name:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <TextField fx:id="txtName" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <Label text="Certificate Type:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cbCertType" prefWidth="200" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Label text="Fee:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <TextField fx:id="txtFee" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+            <Label text="Exam Date:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <DatePicker fx:id="dpExamDate" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <Label text="Registration Deadline:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+            <DatePicker fx:id="dpDeadline" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+            <Label text="Location:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtLocation" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            <Label text="Status:" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+            <ComboBox fx:id="cbStatus" prefWidth="200" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+        </GridPane>
+    </TitledPane>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="Add new" onAction="#handleAdd" prefWidth="100" style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+        <Button text="Update" onAction="#handleUpdate" prefWidth="100" style="-fx-background-color: #2980b9; -fx-text-fill: white;"/>
+
+        <Button text="Cancel Exam" onAction="#handleCancelExam" prefWidth="110" style="-fx-background-color: #e67e22; -fx-text-fill: white;"/>
+        <Button text="Refresh" onAction="#handleClear" prefWidth="90"/>
+    </HBox>
+
+    <Label fx:id="lblMessage" style="-fx-font-weight: bold;"/>
+</VBox>
